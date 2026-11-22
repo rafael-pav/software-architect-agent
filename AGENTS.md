@@ -281,23 +281,34 @@ No agent may:
 
 ## 14. RAG Retrieval over MCP
 
-The repository exposes the local RAG engine as a read-only MCP server named `rag`, scoped to the `agentes-sdlc` project
-(this repository's generated documentation). Available tools:
+The local RAG engine is exposed as a read-only MCP server named `rag`. It sees the documentation of these projects:
+`agentes-sdlc` (this repository), `serenta-os`, `serenta-audit`, `serenta-docs`, `code`, `obsidian`, `rag-propio`,
+`virtualizacion` and `vms`. Available tools:
 
 - `rag_projects`: visible projects and whether their index is current.
-- `rag_search`: hybrid search that returns citable fragments.
+- `rag_search`: hybrid search in one project or in all of them with `project="*"`.
 - `rag_read_chunk`: full text and citation of a fragment returned by search.
 - `rag_related`: explicit links between documents. Inferred links are not confirmed.
 
 Rules:
 
-1. Before opening a full document to find something, run `rag_search`; use `rag_read_chunk` only to expand a fragment.
-2. If the result is `BLOQUEADO` or `SIN_RESULTADOS_RELEVANTES`, read the source file directly. Never present an absence
-   of RAG results as evidence that something does not exist.
-3. Cite document, section, and line or page range. A RAG fragment is evidence with provenance; its classification
-   (CONFIRMED, ASSUMPTION, RECOMMENDATION, OPEN QUESTION) still follows Sections 4 and 5.
-4. The index is derived from repository Markdown. The source of truth remains the file under `docs/` or `input/`; if they
-   disagree, report it rather than preferring the index.
-5. The server is scoped to this repository. Do not use it to mix other projects into scope; Section 13 applies.
-6. The MCP server never writes, indexes, or uses the network. Index maintenance (`rag index`, `rag watch`) is
-   human-controlled and not an agent task.
+1. Before opening a full document to find something, run `rag_search`. Use `project="*"` when the question may span
+   several projects or when the owning project is unknown; otherwise use the project that owns the topic: `serenta-os`
+   for Serenta OS, `serenta-audit` for the audit, `serenta-docs` for the document repository, `agentes-sdlc` for this
+   methodology and its deliverables, `rag-propio` for the engine's decisions and roadmap. Use `rag_read_chunk` only to
+   expand a fragment.
+2. The server starts with `--current`: by default it excludes documents declared as replaced, historical, obsolete,
+   outdated, or located under an archive folder (`archivo/`, `historico/`, `obsoleto/`, `legacy/`...). If the user asks
+   about history or how something changed, call `rag_search` with `current_only=false` and say that the answer comes
+   from historical material.
+3. If the result is `BLOQUEADO` or `SIN_RESULTADOS_RELEVANTES`, read the source file directly. Never present an absence
+   of RAG results as evidence that something does not exist. With `project="*"`, a blocked project does not invalidate
+   the others: report which projects could not be searched.
+4. Cite the project, document, section, and line or page range. A RAG fragment is evidence with provenance; its
+   classification (CONFIRMED, ASSUMPTION, RECOMMENDATION, OPEN QUESTION) still follows Sections 4 and 5.
+5. Cross-project search is for discovery and comparison. The source of truth for a project's scope remains its own
+   documents under `docs/` and `input/`; do not use another project's documents as scope authority. Section 13 applies.
+   If the same document exists in two projects with different versions, prefer the owning project and report the
+   discrepancy instead of choosing silently.
+6. If the index and the source file disagree, report it rather than preferring the index. The MCP server never writes,
+   indexes, or uses the network. Index maintenance (`rag index`, `rag watch`) is human-controlled, not an agent task.
