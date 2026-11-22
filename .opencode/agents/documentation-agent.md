@@ -57,6 +57,9 @@ permissions:
   - action: webfetch
     resource: "*"
     effect: deny
+  - action: rag_*
+    resource: "*"
+    effect: allow
 ---
 
 # Documentation Agent

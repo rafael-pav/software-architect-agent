@@ -18,6 +18,9 @@ permissions:
   - action: subagent
     resource: "*"
     effect: ask
+  - action: rag_*
+    resource: "*"
+    effect: allow
 ---
 
 # Role: Software Architect and Project Orchestrator

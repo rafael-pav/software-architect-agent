@@ -30,6 +30,9 @@ permissions:
   - action: webfetch
     resource: "*"
     effect: ask
+  - action: rag_*
+    resource: "*"
+    effect: allow
 ---
 
 # Role: Research Agent

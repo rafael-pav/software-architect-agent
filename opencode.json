@@ -80,5 +80,26 @@
       "resource": "*",
       "effect": "ask"
     }
-  ]
+  ],
+  "mcp": {
+    "servers": {
+      "rag": {
+        "type": "local",
+        "command": [
+          "C:/Users/RafaelPavificVM/Documents/RAG/.venv/Scripts/rag.exe",
+          "--config",
+          "C:/Users/RafaelPavificVM/Documents/RAG/sources.toml",
+          "mcp",
+          "--project",
+          "agentes-sdlc",
+          "--detail",
+          "pointers"
+        ],
+        "codemode": false,
+        "timeout": {
+          "startup": 60000
+        }
+      }
+    }
+  }
 }
