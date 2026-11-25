@@ -21,6 +21,9 @@ permissions:
   - action: rag_*
     resource: "*"
     effect: allow
+  - action: cyber_*
+    resource: "*"
+    effect: allow
 ---
 
 # Role: Software Architect and Project Orchestrator

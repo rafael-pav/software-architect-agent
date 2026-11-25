@@ -116,6 +116,24 @@
         "timeout": {
           "startup": 60000
         }
+      },
+      "cyber": {
+        "type": "local",
+        "command": [
+          "C:/Users/RafaelPavificVM/Documents/RAG/.venv/Scripts/rag.exe",
+          "--config",
+          "C:/Users/RafaelPavificVM/Documents/RAG/sources.toml",
+          "mcp",
+          "--current",
+          "--project",
+          "cyber",
+          "--detail",
+          "pointers"
+        ],
+        "codemode": false,
+        "timeout": {
+          "startup": 60000
+        }
       }
     }
   }

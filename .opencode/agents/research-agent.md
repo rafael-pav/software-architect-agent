@@ -33,6 +33,9 @@ permissions:
   - action: rag_*
     resource: "*"
     effect: allow
+  - action: cyber_*
+    resource: "*"
+    effect: allow
 ---
 
 # Role: Research Agent
