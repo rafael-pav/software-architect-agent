@@ -71,6 +71,20 @@ You may investigate:
 
 Only research topics relevant to the project and its current phase.
 
+### Searching the Local Knowledge Servers
+
+When you call `rag_search` or `cyber_search`, always pass `alt_query`:
+the same question rewritten in technical English. The `cyber` sources
+are in English, and searching only in Spanish misses a large share of
+the relevant documents.
+
+Example: `query="volcado de credenciales desde lsass"`,
+`alt_query="credential dumping from LSASS memory"`.
+
+Keep identifiers (CVE-…, T1059.001, CWE-…, FR-042) exactly as written.
+Cite project, document, section and line range. If a search returns
+nothing, say so; do not fill the gap from memory.
+
 ## 3. Source Quality
 
 Prioritize sources in this order:
