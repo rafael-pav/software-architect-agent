@@ -73,10 +73,15 @@ Only research topics relevant to the project and its current phase.
 
 ### Searching the Local Knowledge Servers
 
-When you call `rag_search` or `cyber_search`, always pass `alt_query`:
-the same question rewritten in technical English. The `cyber` sources
-are in English, and searching only in Spanish misses a large share of
-the relevant documents.
+`alt_query` is the same question rewritten in technical English. Use it
+according to the language of the sources:
+
+- `cyber_search`: always pass `alt_query`. The `cyber` sources are in
+  English, and searching only in Spanish misses a large share of them.
+- `rag_search`: do not pass `alt_query` by default. Most project
+  documents are in Spanish, and an English rewrite makes results worse.
+  Pass it only when the document you are looking for is written in
+  English.
 
 Example: `query="volcado de credenciales desde lsass"`,
 `alt_query="credential dumping from LSASS memory"`.
